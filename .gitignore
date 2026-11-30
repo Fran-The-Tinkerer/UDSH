@@ -1,0 +1,47 @@
+# CMake build directories
+build/
+build-*/
+
+# Installation directories
+/install-static/
+/install-shared/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+
+# Ninja generated files
+build.ninja
+.ninja_deps
+.ninja_log
+
+# Compiled binaries and libraries
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+*.lib
+
+# Local editor configuration
+/.vscode/
+*.swp
+*~
+
+# Local ChatGPT files
+/ChatGPT Files/
+
+# Private configuration
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+*.log
