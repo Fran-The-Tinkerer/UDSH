@@ -3,7 +3,15 @@
 
 ## Unreleased
 
+### Added
+
 - Repository infrastructure and version control.
+- CTest integration.
+- Initial API test.
+
+### Fixed
+
+- CMake project version mismatch.
 
 ## 0.2.0 - 2026-11-27
 

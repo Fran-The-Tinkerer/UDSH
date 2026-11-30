@@ -16,6 +16,8 @@ Version: 0.2.0
 
 The project is still in early development. The library infrastructure and the initial Qt application are working, but controller communication and haptic effects have not been implemented yet.
 
+The project also includes basic API tests using CTest.
+
 ## Planned features
 
 - Controller and hardware capability detection.
@@ -42,6 +44,13 @@ Requirements:
 cmake -S . -B build -G Ninja
 cmake --build build
 ```
+
+To run the tests:
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
 
 ## Roadmap
 
