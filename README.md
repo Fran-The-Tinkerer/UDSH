@@ -1,7 +1,7 @@
 
 # UDSH (Universal DualSense Haptics)
 
-UDSH is an open-source project I'm developing to bring better haptic feedback to PC games, starting with the DualSense.
+UDSH is a project I'm developing to bring advanced and customizable DualSense haptic feedback to PC games across different operating systems.
 
 The idea is to go beyond traditional controller vibration by using game events and game state information to generate customizable haptic effects.
 
@@ -29,7 +29,7 @@ The project also includes basic API tests using CTest.
 - Customizable game-specific haptic profiles.
 - Visual event and haptic effect editor.
 - Community-made game integrations.
-- Support for other controllers.
+
 
 ## Building
 
