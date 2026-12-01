@@ -1,0 +1,26 @@
+# Text normalization
+* text=auto
+
+# Source files
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.h text eol=lf
+
+# CMake
+CMakeLists.txt text eol=lf
+*.cmake text eol=lf
+*.cmake.in text eol=lf
+
+# Documentation
+*.md text eol=lf
+
+# Scripts
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
