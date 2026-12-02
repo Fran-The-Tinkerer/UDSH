@@ -4,6 +4,10 @@ add_library(UDSH
     src/Core/UDSH.cpp
 )
 
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+target_sources(UDSH PRIVATE src/Controllers/Linux/LinuxControllerDetection.cpp)
+endif()
+
 set_target_properties(UDSH PROPERTIES
     WINDOWS_EXPORT_ALL_SYMBOLS ON
 )
