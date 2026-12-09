@@ -1,4 +1,6 @@
 #pragma once
+#include <vector>
+#include "../ControllerInfo.hpp"
 namespace UDSH::Controller::Linux{
-void EnumerateHIDDevices();
+std::vector<ControllerInfo> EnumerateHIDDevices();
 }

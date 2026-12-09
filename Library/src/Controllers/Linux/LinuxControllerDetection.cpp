@@ -6,7 +6,8 @@
 
 
 namespace UDSH::Controller::Linux{
-void EnumerateHIDDevices(){
+std::vector<ControllerInfo> EnumerateHIDDevices(){
+    std::vector<ControllerInfo> controllers;
     try{
     constexpr unsigned long sonyVID {0x054C};
     constexpr unsigned long dsPID {0x0CE6};
@@ -14,9 +15,11 @@ void EnumerateHIDDevices(){
     constexpr unsigned long usb {0x0003};
     constexpr unsigned long bt {0x0005};
 
+
     for (const auto& entry : std::filesystem::directory_iterator("/sys/class/hidraw/")){
         const auto& hid = entry.path() /  "device/uevent";
         
+
         std::ifstream device {hid};
         std::string line;
         if(device.is_open()){
@@ -35,25 +38,26 @@ void EnumerateHIDDevices(){
 
                     if(nVID == sonyVID && (nPID == dsPID || nPID == dsedgePID)){
                         
+                        ControllerInfo controller {static_cast<std::uint16_t>(nVID), static_cast<std::uint16_t>(nPID)};
+                        std::string hidraw {"/dev/"  + entry.path().filename().string()};
+
                         if(nPID == dsPID){
-                        std::cout << "DualSense detected!\n";
+                        controller.model = ControllerModel::DualSense;
                         }
                         else if(nPID == dsedgePID){
-                            std::cout << "DualSense Edge detected!\n";
+                            controller.model = ControllerModel::DualSenseEdge;
                         }
-                        std::cout << "Device: " << entry.path() << '\n';
-
                         if(nbus == usb){
-                            std::cout << "Transport: USB\n";
+                            controller.transport = ControllerTransport::USB;
                         } 
                         else if(nbus == bt){
-                            std::cout << "Transport: Bluetooth\n";
+                            controller.transport = ControllerTransport::Bluetooth;
                         } 
                         else {
-                            std::cout << "Transport: Unknown\n";
+                            controller.transport = ControllerTransport::Unknown;
                         }
-                        std::cout << "VendorID: " << nVID << '\n';
-                        std::cout << "ProductID: " << nPID << '\n';
+                        controller.devicePath = hidraw;
+                        controllers.push_back(controller);
                     }
                 }
             }
@@ -62,6 +66,7 @@ void EnumerateHIDDevices(){
     catch (const std::filesystem::filesystem_error& error){
         std::cerr << error.what() << '\n';
     }
+    return controllers;
         
 }
 
