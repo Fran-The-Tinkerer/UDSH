@@ -12,11 +12,31 @@ The project consists of two parts:
 
 ## Current status
 
-Version: 0.2.0
+**Latest release:** v0.2.0
 
-The project is still in early development. The library infrastructure and the initial Qt application are working, but controller communication and haptic effects have not been implemented yet.
+**Target development version:** v0.3.0
 
-The project also includes basic API tests using CTest.
+UDSH is currently in early development.
+
+### Implemented
+
+- C++23 library infrastructure.
+- Static and shared library builds.
+- CMake installation and `find_package()` support.
+- Initial Qt 6 application.
+- Initial Linux DualSense detection.
+- Structured controller information.
+- Controller model and transport identification.
+- Individual HIDRAW device paths.
+- Basic automated API tests using CTest.
+
+### In development
+
+- Controller management.
+- Hardware capability detection.
+- Controller communication.
+
+Advanced haptics and adaptive trigger control have not been implemented yet.
 
 ## Planned features
 
@@ -29,7 +49,6 @@ The project also includes basic API tests using CTest.
 - Customizable game-specific haptic profiles.
 - Visual event and haptic effect editor.
 - Community-made game integrations.
-
 
 ## Building
 
@@ -51,17 +70,16 @@ To run the tests:
 ctest --test-dir build --output-on-failure
 ```
 
-
 ## Roadmap
 
-- [x] Project foundation
-- [x] Library infrastructure
-- [ ] Repository infrastructure
-- [ ] Core and controller management
-- [ ] Haptics engine
-- [ ] Graphical application
-- [ ] Game integrations
-- [ ] Distribution
+- [x] Milestone 1 — Project foundation
+- [x] Milestone 2 — Library infrastructure
+- [x] Milestone 2.5 — Repository infrastructure
+- [ ] Milestone 3 — Core and controller management (in progress)
+- [ ] Milestone 4 — Haptics engine
+- [ ] Milestone 4.6 — Game Integration Engine
+- [ ] Milestone 5 — Graphical application
+- [ ] Milestone 6 — Expansion and distribution
 
 ## Platforms
 
@@ -71,4 +89,12 @@ Windows and macOS support is planned.
 
 ## License
 
-To be determined.
+UDSH is licensed under the Apache License 2.0.
+
+See the [LICENSE](LICENSE) file for details.
+
+## Disclaimer
+
+UDSH is an independent, community-driven project and is not affiliated with, endorsed by, or sponsored by Sony Interactive Entertainment.
+
+DualSense and PlayStation are trademarks of their respective owners.

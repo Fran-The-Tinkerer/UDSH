@@ -34,9 +34,6 @@ build.ninja
 *.swp
 *~
 
-# Local ChatGPT files
-/ChatGPT Files/
-
 # Private configuration
 .env
 .env.*
