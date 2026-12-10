@@ -13,7 +13,8 @@ namespace UDSH {
         for (const auto& controller : controllers){
             std::cout << controller.vendorId << '\n';
             std::cout << controller.productId << '\n';
-            std::cout <<controller.devicePath << '\n';
+            std::cout << controller.devicePath << '\n';
+            std::cout << controller.uniqueId << '\n';
             switch(controller.model){
                 case Controller::ControllerModel::DualSense :
                 std::cout << "DualSense\n" ;

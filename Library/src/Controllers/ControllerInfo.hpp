@@ -23,6 +23,7 @@ namespace UDSH::Controller {
         ControllerModel model {ControllerModel::Unknown};
         ControllerTransport transport {ControllerTransport::Unknown};
         std::string devicePath {};
+        std::string uniqueId {};
     };
 
 }

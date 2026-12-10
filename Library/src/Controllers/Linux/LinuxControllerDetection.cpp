@@ -15,15 +15,19 @@ std::vector<ControllerInfo> EnumerateHIDDevices(){
     constexpr unsigned long usb {0x0003};
     constexpr unsigned long bt {0x0005};
 
-
     for (const auto& entry : std::filesystem::directory_iterator("/sys/class/hidraw/")){
         const auto& hid = entry.path() /  "device/uevent";
-        
-
+        std::string uniqueId {};
+        unsigned long nbus {};
+        unsigned long nVID {};
+        unsigned long nPID {};
         std::ifstream device {hid};
         std::string line;
         if(device.is_open()){
             while(std::getline(device, line)){
+                if(line.starts_with("HID_UNIQ=")){
+                        uniqueId = line.substr(9);
+                    }
                 if(!(line.starts_with("HID_ID=") && line.size() == 29 && line[11] == ':' && line[20] == ':'))
                     continue;
 
@@ -32,12 +36,12 @@ std::vector<ControllerInfo> EnumerateHIDDevices(){
                     std::string productID {line.substr(21, 8)};
                     if (!(bus.find_first_not_of("0123456789ABCDEFabcdef") == std::string::npos && vendorID.find_first_not_of("0123456789ABCDEFabcdef") == std::string::npos  && productID.find_first_not_of("0123456789ABCDEFabcdef") == std::string::npos ))
                         continue;
-                    unsigned long nbus {std::stoul(bus, nullptr, 16)};
-                    unsigned long nVID {std::stoul(vendorID, nullptr, 16)};
-                    unsigned long nPID {std::stoul(productID, nullptr, 16)};
+                    nbus = std::stoul(bus, nullptr, 16);
+                    nVID = std::stoul(vendorID, nullptr, 16);
+                    nPID = std::stoul(productID, nullptr, 16);
 
-                    if(nVID == sonyVID && (nPID == dsPID || nPID == dsedgePID)){
-                        
+                }
+                if(nVID == sonyVID && (nPID == dsPID || nPID == dsedgePID)){
                         ControllerInfo controller {static_cast<std::uint16_t>(nVID), static_cast<std::uint16_t>(nPID)};
                         std::string hidraw {"/dev/"  + entry.path().filename().string()};
 
@@ -49,17 +53,17 @@ std::vector<ControllerInfo> EnumerateHIDDevices(){
                         }
                         if(nbus == usb){
                             controller.transport = ControllerTransport::USB;
-                        } 
+                        }
                         else if(nbus == bt){
                             controller.transport = ControllerTransport::Bluetooth;
-                        } 
+                        }
                         else {
                             controller.transport = ControllerTransport::Unknown;
                         }
                         controller.devicePath = hidraw;
+                        controller.uniqueId = uniqueId;
                         controllers.push_back(controller);
                     }
-                }
             }
         }
     }
@@ -67,10 +71,7 @@ std::vector<ControllerInfo> EnumerateHIDDevices(){
         std::cerr << error.what() << '\n';
     }
     return controllers;
-        
-}
 
 }
 
-
-
+}
